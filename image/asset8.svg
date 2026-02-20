@@ -1,0 +1,4 @@
+<svg width="668" height="363" style="position: relative; left: -18px; top: -18px" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+            <g transform="translate(18, 18)">
+            <line x1="0" y1="0" x2="0" y2="327" stroke="#b4c0d7" strokeWidth="1" stroke-dasharray="5,2"/><rect x="-10.81009578704834" y="151.80767822265625" width="35.71371650695801" height="18.769230842590332" rx="6" ry="6" fill="#373c46"/><text font-size="9px" font-family="sans-serif" fill="white" text-anchor="middle" x="7" y="163.5">327px</text><line x1="0" y1="0" x2="631" y2="0" stroke="#b4c0d7" strokeWidth="1" stroke-dasharray="5,2"/><rect x="297.6899108886719" y="-18.692306518554688" width="35.71371650695801" height="18.769230842590332" rx="6" ry="6" fill="#373c46"/><text font-size="9px" font-family="sans-serif" fill="white" text-anchor="middle" x="315.5" y="-7">631px</text></g>
+        </svg>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dana Landgren | Ultimate Fitness Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#f9efe9;
+--main:#3a332c;
+--muted:#777;
+--accent:#c89c85;
+--hover:#b07e67;
+}
+
+.dark{
+--bg:#0f0f0f;
+--main:#f5f5f5;
+--muted:#aaa;
+--accent:#ffb88c;
+--hover:#ff9f6c;
+background:#0f0f0f;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Lato',sans-serif;
+background:var(--bg);
+color:var(--main);
+transition:.4s;
+}
+
+/* HEADER */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+position:sticky;
+top:0;
+background:rgba(255,255,255,.8);
+backdrop-filter:blur(10px);
+z-index:999;
+}
+
+.dark header{background:rgba(0,0,0,.75)}
+
+.logo{
+font-family:'Playfair Display',serif;
+font-size:26px;
+letter-spacing:3px;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:35px;
+}
+
+nav a{
+text-decoration:none;
+color:var(--main);
+text-transform:uppercase;
+font-size:13px;
+}
+
+.controls{
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.toggle{
+font-size:22px;
+cursor:pointer;
+}
+
+/* HERO */
+.hero{
+position:relative;
+}
+
+.hero img{width:100%}
+
+.hero::before{
+content:'';
+position:absolute;
+inset:0;
+background:rgba(255,255,255,.55);
+}
+
+.dark .hero::before{background:rgba(0,0,0,.5)}
+
+.hero-content{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+max-width:720px;
+animation:fadeUp 1.3s ease;
+}
+
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:4rem;
+font-style:italic;
+}
+
+.hero p{
+margin:15px 0 30px;
+}
+
+.btn{
+padding:12px 30px;
+border-radius:30px;
+border:none;
+background:var(--accent);
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+background:var(--hover);
+transform:translateY(-3px);
+}
+
+/* SECTIONS */
+section{padding:90px 8%}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-family:'Playfair Display',serif;
+font-size:2.7rem;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+/* CARD */
+.card,.category-card,.vit-card{
+background:white;
+padding:22px;
+border-radius:22px;
+text-align:center;
+box-shadow:0 8px 30px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+.dark .card,.dark .category-card,.dark .vit-card{
+background:#1a1a1a;
+}
+
+.card:hover,.category-card:hover,.vit-card:hover{
+transform:translateY(-10px) scale(1.03);
+}
+
+.card img,.category-card img,.vit-card img{
+width:100%;
+border-radius:15px;
+}
+
+/* DASHBOARD */
+.dashboard{
+background:linear-gradient(180deg,#f7efe8,#ffffff);
+border-radius:40px 40px 0 0;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.stat-box{
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 8px 30px rgba(0,0,0,.06);
+}
+
+.dark .stat-box{background:#1a1a1a}
+
+/* CART */
+.cart-btn{
+position:fixed;
+bottom:25px;
+right:25px;
+background:var(--accent);
+color:white;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:24px;
+cursor:pointer;
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.cart{
+position:fixed;
+top:0;
+right:-400px;
+width:350px;
+height:100%;
+background:white;
+padding:25px;
+box-shadow:-5px 0 30px rgba(0,0,0,.2);
+transition:.4s;
+}
+
+.dark .cart{background:#111}
+
+.cart.active{right:0}
+
+/* LOGIN MODAL */
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.5);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.modal.active{display:flex}
+
+.modal-box{
+background:white;
+padding:40px;
+border-radius:20px;
+width:320px;
+text-align:center;
+}
+
+.modal-box input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translate(-50%,-40%)}
+to{opacity:1;transform:translate(-50%,-50%)}
+}
+
+@media(max-width:768px){
+.hero h1{font-size:2.6rem}
+nav ul{display:none}
+}
+
+/*==============*/
+.vitamins{
+background:linear-gradient(180deg,#f7efe8,#ffffff);
+border-radius:50px 50px 0 0;
+margin-top:40px;
+}
+
+.vit-card img{
+max-width:150px;
+margin-bottom:15px;
+object-fit:contain;
+}
+/*===============*/
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">DANA LANDGREN</div>
+
+<nav>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Programs</a></li>
+<li><a href="#">Shop</a></li>
+<li><a href="#">Dashboard</a></li>
+<li><a href="#" onclick="openLogin()">Login</a></li>
+</ul>
+</nav>
+
+<div class="controls">
+<div class="toggle" onclick="toggleDark()">🌙</div>
+</div>
+</header>
+
+<section class="hero">
+<img src="image/image9.jpg">
+<div class="hero-content">
+<h1>Ultimate Fitness Platform</h1>
+<p>Smart workouts • Smart wellness • Smart lifestyle</p>
+<button class="btn">Get Started</button>
+</div>
+</section>
+
+<section>
+<div class="grid">
+<div class="category-card">
+<img src="image/image1.jpg">
+<h3>Core & Pelvic</h3>
+<button class="btn">Explore</button>
+</div>
+
+<div class="category-card">
+<img src="image/image2.jpg">
+<h3>Postnatal Fitness</h3>
+<button class="btn">Explore</button>
+</div>
+
+<div class="category-card">
+<img src="image/image6.jpg">
+<h3>Smart Equipment</h3>
+<button class="btn">Explore</button>
+</div>
+</div>
+</section>
+
+<section>
+<div class="section-title">
+<h2>Best Sellers</h2>
+</div>
+
+<div class="grid">
+<div class="card">
+<img src="image/image1.jpg">
+<h3>Core Restore</h3>
+<p>$59</p>
+<button class="btn" onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="image/image7.jpg">
+<h3>Booty Bands</h3>
+<p>$35</p>
+<button class="btn" onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="image/image8.jpg">
+<h3>Low Impact HIIT</h3>
+<p>$49</p>
+<button class="btn" onclick="addCart()">Add to Cart</button>
+</div>
+</div>
+</section>
+<!-- ========== -->
+<section class="vitamins">
+<div class="section-title">
+<h2>Vitamin Range</h2>
+<p style="color:var(--muted)">A new range designed to support women's health — launching soon.</p>
+</div>
+
+<div class="grid">
+
+<div class="vit-card">
+<img src="image/image10.jpg" alt="Women's Multivitamin">
+<h3>Women's Multivitamin</h3>
+<p>Daily Wellness Support</p>
+<button class="btn outline">Coming Soon</button>
+</div>
+
+<div class="vit-card">
+<img src="image/image11.jpg" alt="Hormone Balance">
+<h3>Hormone Balance</h3>
+<p>Support for Cycle Health</p>
+<button class="btn outline">Coming Soon</button>
+</div>
+
+<div class="vit-card">
+<img src="image/image12.jpg" alt="Gut Health Complex">
+<h3>Gut Health Complex</h3>
+<p>Digestive Wellness Formula</p>
+<button class="btn outline">Coming Soon</button>
+</div>
+
+</div>
+</section>
+
+ <!-- ========= -->
+<section class="dashboard">
+<div class="section-title">
+<h2>Your Fitness Dashboard</h2>
+<p style="color:var(--muted)">Track your daily progress</p>
+</div>
+
+<div class="stats">
+<div class="stat-box">
+<h3>🔥 Calories</h3>
+<p>420 kcal</p>
+</div>
+
+<div class="stat-box">
+<h3>💪 Workouts</h3>
+<p>3 Today</p>
+</div>
+
+<div class="stat-box">
+<h3>💧 Water</h3>
+<p>1.5 L</p>
+</div>
+
+<div class="stat-box">
+<h3>🎯 Goal</h3>
+<p>80%</p>
+</div>
+</div>
+</section>
+
+<div class="cart-btn" onclick="toggleCart()">🛒</div>
+
+<div class="cart" id="cart">
+<h2>Your Cart</h2>
+<p id="cartText">No items yet</p>
+</div>
+
+<div class="modal" id="loginModal">
+<div class="modal-box">
+<h2>Login</h2>
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button class="btn" onclick="closeLogin()">Login</button>
+</div>
+</div>
+
+<script>
+let count=0;
+
+function toggleDark(){
+document.body.classList.toggle('dark');
+}
+
+function toggleCart(){
+document.getElementById('cart').classList.toggle('active');
+}
+
+function addCart(){
+count++;
+document.getElementById('cartText').innerText="Items in cart: "+count;
+}
+
+function openLogin(){
+document.getElementById('loginModal').classList.add('active');
+}
+
+function closeLogin(){
+document.getElementById('loginModal').classList.remove('active');
+}
+</script>
+
+</body>
+</html>
